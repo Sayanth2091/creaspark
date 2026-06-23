@@ -1,0 +1,44 @@
+---
+import AuthPanel from '@/components/AuthPanel';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sign in - CREASPARK">
+  <main class="grid min-h-[100dvh] items-center px-4 py-8">
+    <div class="mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
+      <section class="order-2 lg:order-1">
+        <a href="/" class="spark-focus inline-flex items-center gap-3 rounded-[8px]">
+          <img src="/creaspark-logo.jpeg" alt="Creaspark logo" class="spark-logo size-11" />
+          <span>
+            <span class="block text-sm font-semibold tracking-tight">CREASPARK</span>
+            <span class="text-xs text-[#52617d]">Igniting ideas, inspiring futures</span>
+          </span>
+        </a>
+        <p class="spark-kicker mt-10">Creaspark portal access</p>
+        <h1 class="mt-5 max-w-xl text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl">
+          A role-aware doorway for school teams and learners.
+        </h1>
+        <p class="mt-5 max-w-lg text-base leading-7 text-[#52617d]">
+          Sign in with the email or mobile your school registered. Students now land on a learning workspace instead of an admin-shaped dashboard.
+        </p>
+        <div class="mt-8 grid max-w-lg gap-3 sm:grid-cols-2">
+          <div class="spark-panel p-4">
+            <p class="text-sm font-semibold">Staff access</p>
+            <p class="mt-1 text-sm text-[#52617d]">Use your school-issued email and password.</p>
+          </div>
+          <div class="spark-panel p-4">
+            <p class="text-sm font-semibold">Learner access</p>
+            <p class="mt-1 text-sm text-[#52617d]">Use the learner account registered by the school.</p>
+          </div>
+          <div class="spark-panel p-4 sm:col-span-2">
+            <p class="text-sm font-semibold">Local development</p>
+            <p class="mt-1 text-sm text-[#52617d]">Test credentials are kept in LOCAL_CREDENTIALS.md on developer machines only.</p>
+          </div>
+        </div>
+      </section>
+      <div class="order-1 lg:order-2">
+        <AuthPanel client:load />
+      </div>
+    </div>
+  </main>
+</BaseLayout>

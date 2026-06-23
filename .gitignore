@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.local-data/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+LOCAL_CREDENTIALS.md
+local-credentials.json
+npm-debug.log*
+pnpm-lock.yaml
+yarn.lock

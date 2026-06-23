@@ -1,0 +1,206 @@
+---
+import PublicNav from '@/components/PublicNav.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const quickStats = [
+  ['8+', 'Innovation programs'],
+  ['K-12', 'CBSE-aligned learning'],
+  ['600 sq.ft', 'Composite skill lab'],
+  ['5 star', 'Global accreditations']
+];
+
+const programs = [
+  ['STEM and maker education', 'Hands-on classroom challenges that turn concepts into prototypes.'],
+  ['Robotics and automation', 'Guided builds, sensors, control logic, and team-based lab work.'],
+  ['Machine learning and AI', 'Responsible AI foundations, model behavior, prompts, and classroom use.'],
+  ['Drones and IoT', 'Future-ready systems thinking through devices, data, and flight basics.'],
+  ['3D printing and design', 'Design thinking, rapid prototyping, iteration, and documentation.'],
+  ['Entrepreneurship', 'Portfolio-ready project work tied to communication and life skills.']
+];
+
+const studentTiles = [
+  ['Today', 'AI Lab at 09:00 in STEM Lab 2'],
+  ['Continue', 'AI Foundations - lesson 3 of 5'],
+  ['Project', 'Smart irrigation sensor under review'],
+  ['Due', 'Term 1 activity fee by Jul 05']
+];
+
+const operations = [
+  ['Student panel', 'Learners can view modules, projects, announcements, circulars, timetable, progress, and fees without seeing admin controls.'],
+  ['Teacher workspace', 'Teachers can create modules, review projects, publish class communication, and keep content scoped to their tenant.'],
+  ['School operations', 'Admins get users, announcements, circulars, attendance, fee signals, and tenant setup in one place.'],
+  ['Parent visibility', 'Guardians can track circulars, fees, attendance, and student progress from a simpler family view.']
+];
+
+const security = [
+  ['Tenant isolation', 'Every request is scoped by authenticated school context before data leaves the server.'],
+  ['Role checks', 'Admin actions, teacher workflows, student views, and parent access are separated in API and UI.'],
+  ['Local audit trail', 'Critical local actions record who changed what, when, and inside which tenant.'],
+  ['OTP and password login', 'Both flows run through the local backend for predictable testing before deployment.']
+];
+---
+
+<BaseLayout>
+  <PublicNav />
+
+  <main>
+    <section class="spark-shell grid min-h-[calc(100dvh-88px)] items-center gap-10 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
+      <div class="spark-reveal">
+        <p class="spark-kicker">Igniting ideas, inspiring futures</p>
+        <h1 class="mt-7 max-w-4xl text-5xl font-semibold leading-[0.94] tracking-tight text-[#071844] sm:text-6xl lg:text-7xl">
+          Future-ready learning, now inside a role-aware school portal.
+        </h1>
+        <p class="mt-7 max-w-2xl text-lg leading-8 text-[#52617d]">
+          CREASPARK partners with schools for hands-on Technology, Robotics, AI, and Innovation programs.
+          The portal now supports the people around that lab: admins, teachers, students, and parents.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a class="spark-focus spark-motion spark-btn-primary" href="/login">Sign in locally</a>
+          <a class="spark-focus spark-motion spark-btn-secondary" href="#student">View student panel</a>
+        </div>
+      </div>
+
+      <div class="spark-reveal relative lg:pl-8" style="animation-delay: 120ms">
+        <div class="spark-card rounded-[8px] p-3">
+          <div class="rounded-[8px] border border-[#d9e4f2] bg-white p-4 sm:p-6">
+            <div class="flex flex-col gap-4 border-b border-[#d9e4f2] pb-5 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex items-center gap-4">
+                <img src="/creaspark-logo.jpeg" alt="Creaspark logo" class="spark-logo size-16" />
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">Orchid Valley STEM School</p>
+                  <h2 class="mt-2 text-2xl font-semibold tracking-tight">Learning command center</h2>
+                </div>
+              </div>
+              <span class="inline-flex w-max items-center gap-2 rounded-full border border-[#b8eee9] bg-[#e8fbf9] px-3 py-1 text-xs font-bold text-[#07856f]">
+                <span class="spark-breathe size-2 rounded-full bg-[#09b8b0]"></span>
+                Student ready
+              </span>
+            </div>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              {
+                quickStats.map(([value, label], index) => (
+                  <div class={`rounded-[8px] border border-[#d9e4f2] bg-[#f3f8ff] p-4 spark-reveal`} style={`animation-delay: ${160 + index * 70}ms`}>
+                    <p class="text-sm font-semibold text-[#52617d]">{label}</p>
+                    <strong class="mt-3 block text-4xl font-semibold tracking-tight text-[#071844]">{value}</strong>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="mt-5 spark-table">
+              {
+                studentTiles.map(([label, value]) => (
+                  <div class="grid gap-3 border-b border-[#d9e4f2] p-4 last:border-b-0 sm:grid-cols-[96px_1fr] sm:items-center">
+                    <span class="font-mono text-sm font-semibold text-[#ff8a00]">{label}</span>
+                    <p class="font-semibold">{value}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="border-y border-[#d9e4f2] bg-white/76 py-18 lg:py-24">
+      <div class="spark-shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <div>
+          <p class="spark-kicker">Creaspark programs</p>
+          <h2 class="mt-5 text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl">Built for labs, portfolios, and real classroom outcomes.</h2>
+          <p class="mt-5 text-base leading-7 text-[#52617d]">
+            The PDF frames Creaspark around experiential learning, NEP 2020 and CBSE alignment, skill labs, teacher training, and measurable student work. The UI now reflects that.
+          </p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          {
+            programs.map(([title, body], index) => (
+              <article class={`spark-panel p-5 ${index === 0 ? 'md:row-span-2' : ''}`}>
+                <span class={`block h-1 w-12 rounded-full ${index % 3 === 0 ? 'bg-[#ff8a00]' : index % 3 === 1 ? 'bg-[#09b8b0]' : 'bg-[#1056d9]'}`}></span>
+                <h3 class="mt-5 text-xl font-semibold tracking-tight text-[#071844]">{title}</h3>
+                <p class="mt-3 text-sm leading-6 text-[#52617d]">{body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="student" class="spark-shell py-18 lg:py-24">
+      <div class="grid gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+        <div class="spark-panel p-5 sm:p-7">
+          <div class="flex flex-col gap-4 border-b border-[#d9e4f2] pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="spark-kicker">Student panel</p>
+              <h2 class="mt-5 text-4xl font-semibold tracking-tight text-[#071844]">A viewer built for learners, not a trimmed admin screen.</h2>
+            </div>
+            <a href="/portal" class="spark-focus spark-motion spark-btn-secondary">Open portal</a>
+          </div>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            {
+              studentTiles.map(([label, value]) => (
+                <article class="rounded-[8px] border border-[#d9e4f2] bg-[#f3f8ff] p-4">
+                  <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">{label}</p>
+                  <p class="mt-3 font-semibold text-[#071844]">{value}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="grid content-start gap-4">
+          <article class="spark-panel-dark p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Student workspace</p>
+            <h3 class="mt-4 text-3xl font-semibold tracking-tight">Learner-first portal</h3>
+            <p class="mt-4 text-sm leading-6 text-[#d7e6ff]">
+              Students open a focused dashboard for modules, project progress, notices, and fee/timetable signals without admin controls.
+            </p>
+          </article>
+          <article class="spark-panel p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#ff8a00]">Teacher workspace</p>
+            <p class="mt-4 text-lg font-semibold text-[#071844]">Content, projects, and class communication</p>
+            <p class="mt-2 text-sm text-[#52617d]">Staff accounts are issued by school administrators.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="operations" class="border-y border-[#d9e4f2] bg-white/76 py-18 lg:py-24">
+      <div class="spark-shell grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <p class="spark-kicker">Role-aware operations</p>
+          <h2 class="mt-5 text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl">One portal, different jobs, fewer wrong controls.</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          {
+            operations.map(([title, body]) => (
+              <article class="spark-panel p-5">
+                <h3 class="text-lg font-semibold tracking-tight text-[#071844]">{title}</h3>
+                <p class="mt-3 text-sm leading-6 text-[#52617d]">{body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="spark-shell py-18 lg:py-24">
+      <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <p class="spark-kicker">Security</p>
+          <h2 class="mt-5 text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl">The UI is calm because the backend does the blocking.</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          {
+            security.map(([title, body]) => (
+              <article class="spark-panel p-5">
+                <h3 class="text-lg font-semibold tracking-tight text-[#071844]">{title}</h3>
+                <p class="mt-3 text-sm leading-6 text-[#52617d]">{body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

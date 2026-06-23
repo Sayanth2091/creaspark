@@ -1,0 +1,41 @@
+---
+const links = [
+  { href: '#programs', label: 'Programs' },
+  { href: '#student', label: 'Student view' },
+  { href: '#operations', label: 'School ops' },
+  { href: '#security', label: 'Security' },
+  { href: '/portal', label: 'Portal' }
+];
+---
+
+<header class="sticky top-3 z-30 px-3">
+  <nav
+    class="spark-shell flex items-center justify-between rounded-[8px] border border-[#d9e4f2]/80 bg-white/88 px-3 py-3 shadow-[0_18px_55px_-42px_rgba(7,24,68,0.55)] backdrop-blur-xl"
+    aria-label="Primary navigation"
+  >
+    <a href="/" class="spark-focus flex items-center gap-3 rounded-[8px] px-2 py-1">
+      <img src="/creaspark-logo.jpeg" alt="Creaspark logo" class="spark-logo size-10" />
+      <span class="leading-tight">
+        <span class="block text-sm font-semibold tracking-tight">CREASPARK</span>
+        <span class="hidden text-xs text-[#52617d] sm:block">Igniting ideas</span>
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-1 md:flex">
+      {
+        links.map((link) => (
+          <a
+            class="spark-focus rounded-[8px] px-4 py-2 text-sm font-semibold text-[#52617d] transition-colors duration-300 hover:bg-[#eaf4ff] hover:text-[#071844]"
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <a href="/login" class="spark-focus spark-motion spark-btn-primary">
+      Sign in
+    </a>
+  </nav>
+</header>
