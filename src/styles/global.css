@@ -23,12 +23,15 @@
 html {
   scroll-behavior: smooth;
   font-family:
-    "Geist",
-    "Satoshi",
-    "Outfit",
+    "Segoe UI Variable",
+    "Segoe UI",
     ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
     system-ui,
     sans-serif;
+  font-optical-sizing: auto;
+  font-kerning: normal;
 }
 
 body {
@@ -41,6 +44,8 @@ body {
     #f3f8ff;
   color: var(--spark-ink);
   text-rendering: optimizeLegibility;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 body::before {
@@ -169,6 +174,7 @@ button {
   padding: 0.75rem 1.15rem;
   font-size: 0.9rem;
   font-weight: 720;
+  letter-spacing: 0;
 }
 
 .spark-btn-primary {
@@ -202,6 +208,7 @@ button {
   color: var(--spark-ink);
   font-size: 0.92rem;
   outline: none;
+  line-height: 1.4;
   transition:
     border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -218,6 +225,25 @@ button {
   border: 1px solid var(--spark-line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.82);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: inherit;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+}
+
+p,
+li,
+label,
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 .spark-reveal {
