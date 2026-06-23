@@ -9,6 +9,12 @@ const quickStats = [
   ['5 star', 'Global accreditations']
 ];
 
+const heroSignals = [
+  ['Role-aware', 'Admins, teachers, students, and parents do not land in the same control surface.'],
+  ['Learning-first', 'Modules, projects, and circulars move together in one school flow.'],
+  ['Security by default', 'Tenant scope, invites, and sessions stay visible without noise.']
+];
+
 const programs = [
   ['STEM and maker education', 'Hands-on classroom challenges that turn concepts into prototypes.'],
   ['Robotics and automation', 'Guided builds, sensors, control logic, and team-based lab work.'],
@@ -44,13 +50,13 @@ const security = [
   <PublicNav />
 
   <main>
-    <section class="spark-shell grid min-h-[calc(100dvh-88px)] items-center gap-10 py-12 lg:grid-cols-[1fr_0.98fr] lg:py-20">
+    <section class="spark-shell grid min-h-[calc(100dvh-88px)] items-center gap-10 py-12 lg:grid-cols-[1fr_1.02fr] lg:py-20">
       <div class="spark-reveal">
         <p class="inline-flex items-center rounded-full border border-[#c8ddfa] bg-[#eaf4ff] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">
           Private school operating system
         </p>
-        <h1 class="mt-6 max-w-4xl text-5xl font-semibold leading-[0.94] tracking-tight text-[#071844] text-wrap-balance sm:text-6xl lg:text-7xl">
-          CREASPARK brings STEM, AI, robotics, and secure school operations into one role-aware system.
+        <h1 class="mt-6 max-w-4xl text-5xl font-semibold leading-[0.9] tracking-tight text-[#071844] text-wrap-balance sm:text-6xl lg:text-7xl">
+          One system for STEM learning, school operations, and secure family access.
         </h1>
         <p class="mt-6 max-w-2xl text-lg leading-8 text-[#52617d] text-wrap-pretty">
           Built for school teams that need clarity, trust, and speed. Admins see operations. Teachers see learning work. Students see progress. Parents see the right signals without the noise.
@@ -59,11 +65,16 @@ const security = [
           <a class="spark-focus spark-motion spark-btn-primary" href="/login">Sign in to the portal</a>
           <a class="spark-focus spark-motion spark-btn-secondary" href="/portal">Open the school console</a>
         </div>
-        <div class="mt-8 flex flex-wrap gap-2 text-sm font-semibold text-[#52617d]">
-          <span class="rounded-full border border-[#d9e4f2] bg-white px-3 py-1">Admins</span>
-          <span class="rounded-full border border-[#d9e4f2] bg-white px-3 py-1">Teachers</span>
-          <span class="rounded-full border border-[#d9e4f2] bg-white px-3 py-1">Students</span>
-          <span class="rounded-full border border-[#d9e4f2] bg-white px-3 py-1">Parents</span>
+        <div class="mt-8 grid gap-3">
+          {heroSignals.map(([title, body]) => (
+            <div class="flex gap-4 rounded-[8px] border border-[#d9e4f2] bg-white/72 p-4">
+              <div class="mt-0.5 h-2.5 w-2.5 rounded-full bg-[#1056d9]" />
+              <div>
+                <p class="text-sm font-semibold text-[#071844]">{title}</p>
+                <p class="mt-1 text-sm leading-6 text-[#52617d]">{body}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -74,7 +85,7 @@ const security = [
               <img src="/creaspark-logo.jpeg" alt="Creaspark logo" class="spark-logo size-16" />
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Orchid Valley STEM School</p>
-                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white">Balanced command, not a generic school panel.</h2>
+                <h2 class="mt-2 max-w-sm text-2xl font-semibold tracking-tight text-white text-wrap-balance">Balanced command, not a generic school panel.</h2>
               </div>
             </div>
             <span class="inline-flex w-max items-center gap-2 rounded-full border border-[#b8eee9]/30 bg-white/10 px-3 py-1 text-xs font-bold text-white">
@@ -132,18 +143,34 @@ const security = [
       </div>
     </section>
 
-    <section id="programs" class="border-y border-[#d9e4f2] bg-white/76 py-18 lg:py-24">
-      <div class="spark-shell grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Programs</p>
-          <h2 class="mt-4 text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl text-wrap-balance">
-            Built for labs, portfolios, and measurable classroom outcomes.
-          </h2>
-          <p class="mt-5 max-w-xl text-base leading-7 text-[#52617d] text-wrap-pretty">
-            Hands-on learning sits beside school operations instead of getting buried under them. The system is tuned for a private school team that needs both momentum and control.
-          </p>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
+    <section id="programs" class="bg-[#eef5ff] py-18 lg:py-24">
+      <div class="spark-shell grid gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+        <article class="spark-panel-dark overflow-hidden p-6 sm:p-8 lg:sticky lg:top-6">
+          <div class="max-w-xl">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Programs</p>
+            <h2 class="mt-4 text-4xl font-semibold leading-[1.02] tracking-tight text-wrap-balance sm:text-5xl">
+              Built for labs, portfolios, and measurable classroom outcomes.
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-7 text-[#d7e6ff] text-wrap-pretty">
+              Hands-on learning sits beside school operations instead of getting buried under them. The system is tuned for a private school team that needs both momentum and control.
+            </p>
+          </div>
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Labs</p>
+              <p class="mt-2 text-sm font-semibold text-white">Maker, robotics, and AI tracks</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Output</p>
+              <p class="mt-2 text-sm font-semibold text-white">Lessons, projects, and proof of work</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Scope</p>
+              <p class="mt-2 text-sm font-semibold text-white">Role-aware publishing and review</p>
+            </div>
+          </div>
+        </article>
+        <div class="grid gap-4 md:grid-cols-2 md:auto-rows-fr">
           <article class="spark-panel p-5 md:row-span-2">
             <span class="block h-1 w-12 rounded-full bg-[#ff8a00]" />
             <h3 class="mt-5 text-xl font-semibold tracking-tight text-[#071844]">STEM and maker education</h3>
@@ -205,16 +232,37 @@ const security = [
       </div>
     </section>
 
-    <section id="operations" class="border-y border-[#d9e4f2] bg-white/76 py-18 lg:py-24">
-      <div class="spark-shell grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Role-aware operations</p>
-          <h2 class="mt-4 text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl text-wrap-balance">One portal, different jobs, fewer wrong controls.</h2>
-        </div>
+    <section id="operations" class="py-18 lg:py-24">
+      <div class="spark-shell grid gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
+        <article class="spark-panel-dark overflow-hidden p-6 sm:p-8 lg:sticky lg:top-6">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Role-aware operations</p>
+          <h2 class="mt-4 text-4xl font-semibold leading-[1.02] tracking-tight text-wrap-balance sm:text-5xl">One portal, different jobs, fewer wrong controls.</h2>
+          <p class="mt-5 max-w-xl text-base leading-7 text-[#d7e6ff] text-wrap-pretty">
+            The same institution can look very different to an admin, a teacher, a learner, or a parent. The surface should expose that boundary instead of hiding it behind generic dashboards.
+          </p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Admin</p>
+              <p class="mt-2 text-sm font-semibold text-white">Users, fee signals, circulars, and tenant setup</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Teacher</p>
+              <p class="mt-2 text-sm font-semibold text-white">Modules, feedback, communication, and projects</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Student</p>
+              <p class="mt-2 text-sm font-semibold text-white">Lessons, timetable, and work in progress</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Parent</p>
+              <p class="mt-2 text-sm font-semibold text-white">Circulars, fees, attendance, and replies</p>
+            </div>
+          </div>
+        </article>
         <div class="grid gap-4 md:grid-cols-2">
           {
-            operations.map(([title, body]) => (
-              <article class="spark-panel p-5">
+            operations.map(([title, body], index) => (
+              <article class={`spark-panel p-5 ${index === 0 ? 'md:col-span-2' : ''}`}>
                 <h3 class="text-lg font-semibold tracking-tight text-[#071844]">{title}</h3>
                 <p class="mt-3 text-sm leading-6 text-[#52617d]">{body}</p>
               </article>
@@ -224,16 +272,37 @@ const security = [
       </div>
     </section>
 
-    <section id="security" class="spark-shell py-18 lg:py-24">
-      <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Security</p>
-          <h2 class="mt-4 text-4xl font-semibold leading-tight tracking-tight text-[#071844] sm:text-5xl text-wrap-balance">The UI is calm because the backend does the blocking.</h2>
-        </div>
+    <section id="security" class="bg-[#eef5ff] py-18 lg:py-24">
+      <div class="spark-shell grid gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
+        <article class="spark-panel-dark overflow-hidden p-6 sm:p-8 lg:sticky lg:top-6">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Security</p>
+          <h2 class="mt-4 text-4xl font-semibold leading-[1.02] tracking-tight text-wrap-balance sm:text-5xl">The UI is calm because the backend does the blocking.</h2>
+          <p class="mt-5 max-w-xl text-base leading-7 text-[#d7e6ff] text-wrap-pretty">
+            Security works better when users can see the boundaries without being forced to reason through them. The interface should reassure, not perform alarm.
+          </p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Auth</p>
+              <p class="mt-2 text-sm font-semibold text-white">Password and OTP stay separate</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Scope</p>
+              <p class="mt-2 text-sm font-semibold text-white">Tenant boundaries are enforced server-side</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Signals</p>
+              <p class="mt-2 text-sm font-semibold text-white">Status, rate limits, and MFA are legible</p>
+            </div>
+            <div class="rounded-[8px] border border-white/12 bg-white/8 p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Recovery</p>
+              <p class="mt-2 text-sm font-semibold text-white">Errors stay close to the action that failed</p>
+            </div>
+          </div>
+        </article>
         <div class="grid gap-4 md:grid-cols-2">
           {
-            security.map(([title, body]) => (
-              <article class="spark-panel p-5">
+            security.map(([title, body], index) => (
+              <article class={`spark-panel p-5 ${index === 0 ? 'md:col-span-2' : ''}`}>
                 <h3 class="text-lg font-semibold tracking-tight text-[#071844]">{title}</h3>
                 <p class="mt-3 text-sm leading-6 text-[#52617d]">{body}</p>
               </article>

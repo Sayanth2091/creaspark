@@ -4,7 +4,7 @@ const secondSchoolId = '2aaaaaaa-2222-4222-8222-222222222222';
 
 async function passwordLogin(page: Page, identifier = 'mira@orchidstem.local') {
   await page.goto('/login');
-  await page.getByLabel('Email address').fill(identifier);
+  await page.getByLabel('Email address or mobile').fill(identifier);
   await page.getByLabel('Password').fill('school123');
   await page.getByRole('button', { name: /Continue securely|Checking account/ }).click();
   await expect(page).toHaveURL(/\/portal/);

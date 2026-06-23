@@ -6,9 +6,12 @@ const encoder = new TextEncoder();
 
 export const loginIdentifierSchema = z.union([
   z.string().email().transform((value) => ({ type: 'email' as const, value: value.toLowerCase() })),
-  z
-    .string()
-    .regex(/^\+?[1-9]\d{7,14}$/)
+  z.preprocess(
+    (value) => (typeof value === 'string' ? value.replace(/[\s()-]/g, '') : value),
+    z
+      .string()
+      .regex(/^\+?[1-9]\d{7,14}$/)
+  )
     .transform((value) => ({ type: 'mobile' as const, value: value.replace(/\s+/g, '') }))
 ]);
 

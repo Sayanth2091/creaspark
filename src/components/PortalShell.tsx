@@ -893,6 +893,32 @@ function Dashboard(props: { modules: ModuleItem[]; announcements: Announcement[]
         </div>
       </section>
 
+      <section class="grid gap-3 sm:grid-cols-2 lg:hidden">
+        <article class="spark-card rounded-[8px] p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">Today focus</p>
+          <p class="mt-2 text-sm font-semibold text-[#071844]">4 decisions waiting</p>
+          <p class="mt-1 text-sm leading-6 text-[#52617d]">Approve, review, reply, and resolve.</p>
+        </article>
+        <article class="spark-card rounded-[8px] p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">Next class</p>
+          <p class="mt-2 text-sm font-semibold text-[#071844]">AI Lab at 09:00</p>
+          <p class="mt-1 text-sm leading-6 text-[#52617d]">The next lesson and room are visible at a glance.</p>
+        </article>
+        <article class="spark-card rounded-[8px] p-4 sm:col-span-2">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">Quick handoff</p>
+              <p class="mt-2 text-sm font-semibold text-[#071844]">Shortcuts for the active role</p>
+            </div>
+            <Badge tone="sand">Fast lane</Badge>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button class="spark-focus spark-motion spark-btn-secondary">Send update</button>
+            <button class="spark-focus spark-motion spark-btn-secondary">Publish circular</button>
+          </div>
+        </article>
+      </section>
+
       <section class="grid gap-6 xl:grid-cols-[1.24fr_0.76fr]">
         <article class="spark-card rounded-[8px] p-5 sm:p-6">
           <div class="flex flex-col gap-4 border-b border-[#d9e4f2] pb-5 sm:flex-row sm:items-center sm:justify-between">
@@ -939,7 +965,41 @@ function Dashboard(props: { modules: ModuleItem[]; announcements: Announcement[]
             </div>
           </article>
 
-          <article class="spark-card rounded-[8px] p-5 sm:p-6">
+          <article class="spark-card rounded-[8px] p-5 sm:p-6 lg:hidden">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Learning pulse</p>
+                <h2 class="mt-3 text-xl font-semibold tracking-tight text-[#071844]">Progress and replies in one glance</h2>
+              </div>
+              <Badge tone="sand">3 tracked</Badge>
+            </div>
+            <div class="mt-5 space-y-4">
+              <For each={studentProgress.slice(0, 2)}>
+                {([title, progress, note]) => (
+                  <div>
+                    <div class="flex items-center justify-between text-sm">
+                      <span class="font-semibold text-[#071844]">{title}</span>
+                      <span class="font-mono text-[#1056d9]">{progress}</span>
+                    </div>
+                    <div class="mt-2 h-2 rounded-full bg-[#eaf4ff]">
+                      <div class="h-2 rounded-full bg-[#09b8b0]" style={{ width: progress }} />
+                    </div>
+                    <p class="mt-2 text-xs text-[#52617d]">{note}</p>
+                  </div>
+                )}
+              </For>
+              <div class="rounded-[8px] border border-[#d9e4f2] bg-[#fff8ef] p-4">
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#a85300]">Replies</p>
+                <p class="mt-2 text-sm font-semibold text-[#071844]">3 school messages still need action.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button class="spark-focus spark-motion spark-btn-secondary">Reply now</button>
+                  <button class="spark-focus spark-motion spark-btn-secondary">Open thread</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="spark-card hidden rounded-[8px] p-5 sm:p-6 lg:block">
             <div class="flex items-center justify-between gap-4">
               <div>
                 <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Quick actions</p>
@@ -969,7 +1029,7 @@ function Dashboard(props: { modules: ModuleItem[]; announcements: Announcement[]
         </For>
       </section>
 
-      <section class="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+      <section class="hidden gap-6 lg:grid xl:grid-cols-[1.2fr_0.8fr]">
         <article class="spark-card rounded-[8px] p-5 sm:p-6">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -1026,7 +1086,7 @@ function Dashboard(props: { modules: ModuleItem[]; announcements: Announcement[]
         </article>
       </section>
 
-      <section class="grid gap-6 xl:grid-cols-2">
+      <section class="hidden gap-6 xl:grid xl:grid-cols-2">
         <ContentTable title="Recent modules" rows={props.modules.map((item) => [item.title, item.className, item.status])} />
         <ContentTable title="Recent announcements" rows={props.announcements.map((item) => [item.title, item.audience, item.status])} />
       </section>

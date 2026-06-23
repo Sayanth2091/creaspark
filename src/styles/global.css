@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -23,6 +24,7 @@
 html {
   scroll-behavior: smooth;
   font-family:
+    "Inter",
     "Segoe UI Variable",
     "Segoe UI",
     ui-sans-serif,
@@ -38,10 +40,10 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at 82% 12%, rgba(255, 138, 0, 0.16), transparent 24rem),
-    radial-gradient(circle at 12% 18%, rgba(9, 184, 176, 0.18), transparent 26rem),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(243, 248, 255, 0.98)),
-    #f3f8ff;
+    radial-gradient(circle at 14% 10%, rgba(9, 184, 176, 0.16), transparent 20rem),
+    radial-gradient(circle at 82% 8%, rgba(255, 138, 0, 0.14), transparent 18rem),
+    radial-gradient(circle at 50% 88%, rgba(16, 86, 217, 0.08), transparent 24rem),
+    linear-gradient(180deg, rgba(250, 252, 255, 0.98), rgba(243, 248, 255, 0.98));
   color: var(--spark-ink);
   text-rendering: optimizeLegibility;
   font-size: 1rem;
@@ -53,12 +55,11 @@ body::before {
   inset: 0;
   pointer-events: none;
   content: "";
-  opacity: 0.36;
-  background-image:
-    linear-gradient(rgba(7, 24, 68, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(7, 24, 68, 0.032) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+  opacity: 0.22;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.7), transparent 18rem),
+    radial-gradient(circle at 88% 0%, rgba(255, 255, 255, 0.68), transparent 16rem);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.88) 56%, transparent 100%);
 }
 
 a {
@@ -231,9 +232,19 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: inherit;
+  font-family:
+    "Inter Tight",
+    "Inter",
+    "Segoe UI Variable",
+    "Segoe UI",
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
   font-optical-sizing: auto;
   font-kerning: normal;
+  letter-spacing: -0.03em;
 }
 
 p,
