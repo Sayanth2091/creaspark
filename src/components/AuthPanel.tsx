@@ -24,7 +24,7 @@ export default function AuthPanel() {
 
   onMount(() => setHydrated(true));
 
-  function saveSession(_payload: { accessToken: string }) {
+  function saveSession() {
     window.location.href = '/portal';
   }
 
@@ -62,7 +62,7 @@ export default function AuthPanel() {
     setChallengeId(payload.challengeId);
     setLocalCode(payload.developmentOnly?.code ?? '');
     setStatus('sent');
-    setMessage('Code sent. In local mode, the test code is shown below.');
+    setMessage('Verification code sent. Check your device and continue below.');
   }
 
   async function verifyOtp() {
@@ -99,7 +99,7 @@ export default function AuthPanel() {
     }
 
     setStatus('verified');
-    saveSession({ accessToken: payload.accessToken });
+    saveSession();
   }
 
   async function loginWithPassword() {
@@ -135,29 +135,32 @@ export default function AuthPanel() {
       return;
     }
 
-    saveSession({ accessToken: payload.accessToken });
+    saveSession();
   }
 
   return (
     <section class="spark-card w-full max-w-xl rounded-[8px] p-5 sm:p-7">
-      <p class="spark-kicker">Secure sign in</p>
-      <h2 class="mt-5 text-3xl font-semibold tracking-tight text-[#071844] sm:text-4xl">Access your school portal</h2>
-      <p class="mt-3 text-sm leading-6 text-[#52617d]">Use the login method your school gave you.</p>
+      <p class="inline-flex items-center rounded-full border border-[#c8ddfa] bg-[#eaf4ff] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#1056d9]">
+        Secure sign in
+      </p>
+      <h2 class="mt-5 text-3xl font-semibold tracking-tight text-[#071844] sm:text-4xl text-wrap-balance">Access your school portal</h2>
+      <p class="mt-3 text-sm leading-6 text-[#52617d] text-wrap-pretty">Use the method your school assigned. Password is for staff accounts. OTP is for parents and guardians.</p>
 
       <form class="mt-7 space-y-6" onSubmit={(event) => event.preventDefault()}>
         <div class="rounded-[8px] border border-[#d9e4f2] bg-[#ffffff] p-4 sm:p-5">
           <h3 class="text-base font-semibold text-[#071844]">Sign in with password</h3>
-          <p class="mt-1 text-sm text-[#52617d]">Best for staff accounts and local testing.</p>
+          <p class="mt-1 text-sm text-[#52617d]">Best for staff and administrators.</p>
           <div class="mt-4 space-y-4">
             <div>
-              <label for="password-identifier" class="text-sm font-semibold text-[#071844]">Email address</label>
+              <label for="password-identifier" class="text-sm font-semibold text-[#071844]">Email address or mobile</label>
               <input
                 id="password-identifier"
                 ref={passwordIdentifierInput}
                 value={passwordIdentifier()}
                 onInput={(event) => setPasswordIdentifier(event.currentTarget.value)}
-                type="email"
-                placeholder="name@school.example"
+                type="text"
+                autocomplete="username"
+                placeholder="name@school.example or +91..."
                 class="spark-focus spark-input mt-2"
               />
             </div>
@@ -169,6 +172,7 @@ export default function AuthPanel() {
                 value={password()}
                 onInput={(event) => setPassword(event.currentTarget.value)}
                 type="password"
+                autocomplete="current-password"
                 placeholder="Enter your password"
                 class="spark-focus spark-input mt-2"
               />
@@ -186,7 +190,7 @@ export default function AuthPanel() {
 
         <div class="rounded-[8px] border border-[#d9e4f2] bg-[#f3f8ff] p-4 sm:p-5">
           <h3 class="text-base font-semibold text-[#071844]">Sign in with mobile code</h3>
-          <p class="mt-1 text-sm text-[#52617d]">Best for parent and guardian access.</p>
+          <p class="mt-1 text-sm text-[#52617d]">Best for parents and guardians.</p>
           <div class="mt-4 space-y-4">
             <div>
               <label for="otp-mobile" class="text-sm font-semibold text-[#071844]">Mobile number</label>
@@ -238,6 +242,10 @@ export default function AuthPanel() {
           </p>
         )}
       </form>
+      <div class="mt-6 rounded-[8px] border border-[#d9e4f2] bg-[#ffffff] p-4 text-sm leading-6 text-[#52617d]">
+        <p class="font-semibold text-[#071844]">Access control</p>
+        <p class="mt-1">Sessions are role-scoped, tenant-scoped, and rate-limited. If a code fails, resend from the same form without changing your account.</p>
+      </div>
     </section>
   );
 }

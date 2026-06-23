@@ -392,6 +392,10 @@ export default function PortalShell() {
   ]);
 
   const visibleNav = createMemo(() => navItems.filter((item) => item.roles.includes(role())));
+  const mobilePrimaryNav = createMemo(() =>
+    visibleNav().filter((item) => ['dashboard', 'modules', 'projects', 'announcements'].includes(item.id)).slice(0, 4)
+  );
+  const currentSectionLabel = createMemo(() => visibleNav().find((item) => item.id === section())?.label ?? 'Dashboard');
   const currentCopy = createMemo(() => roleCopy[role()]);
   const filteredModules = createMemo(() =>
     modules().filter((item) => `${item.title} ${item.subject} ${item.className}`.toLowerCase().includes(query().toLowerCase()))
@@ -643,12 +647,22 @@ export default function PortalShell() {
         </div>
       </aside>
 
-      <main class="lg:pl-80">
-        <header class="sticky top-0 z-20 border-b border-[#d9e4f2] bg-white/86 backdrop-blur-xl">
+      <main class="pb-24 lg:pb-0 lg:pl-80">
+        <header class="sticky top-0 z-20 border-b border-[#d9e4f2] bg-white/90 backdrop-blur-xl">
           <div class="flex min-h-20 flex-col gap-4 px-4 py-4 sm:px-6 xl:flex-row xl:items-center xl:justify-between xl:px-8">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#1056d9]">{signedInUser()} / {tenantName()}</p>
-              <h1 class="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{visibleNav().find((item) => item.id === section())?.label}</h1>
+            <div class="min-w-0">
+              <div class="flex items-start justify-between gap-3 lg:block">
+                <div class="min-w-0">
+                  <p class="truncate text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#1056d9] sm:text-xs">
+                    {signedInUser()} / {tenantName()}
+                  </p>
+                  <h1 class="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{currentSectionLabel()}</h1>
+                </div>
+                <Badge tone="green">Secure tenant</Badge>
+              </div>
+              <p class="mt-2 max-w-2xl text-sm leading-6 text-[#52617d] lg:hidden">
+                {currentCopy().greeting} for {currentCopy().scope}. Priority work stays first; records move below.
+              </p>
             </div>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
@@ -667,7 +681,7 @@ export default function PortalShell() {
                   }).catch(() => undefined);
                   window.location.href = '/login';
                 }}
-                class="spark-focus spark-motion spark-btn-primary"
+                class="spark-focus spark-motion spark-btn-secondary"
               >
                 Sign out
               </button>
@@ -691,7 +705,7 @@ export default function PortalShell() {
           </div>
         </header>
 
-        <div class="px-4 py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-5 sm:px-6 lg:px-8">
           <Show when={loading()}>
             <section class="mb-6 grid gap-4 md:grid-cols-4">
               <For each={[1, 2, 3, 4]}>{() => <div class="spark-shimmer h-32 rounded-[8px] bg-[#dbeafe]" />}</For>
@@ -767,6 +781,22 @@ export default function PortalShell() {
             <LmsRoadmap />
           </Show>
         </div>
+
+        <nav class="fixed inset-x-3 bottom-3 z-30 grid grid-cols-4 gap-1 rounded-[8px] border border-[#d9e4f2] bg-white/94 p-1 shadow-[0_18px_46px_-32px_rgba(7,24,68,0.72)] backdrop-blur-xl lg:hidden" aria-label="Priority mobile navigation">
+          <For each={mobilePrimaryNav()}>
+            {(item) => (
+              <button
+                type="button"
+                onClick={() => setSection(item.id)}
+                class={`spark-focus min-h-12 rounded-[8px] px-2 py-2 text-center text-[0.68rem] font-bold leading-tight ${
+                  section() === item.id ? 'bg-[#1056d9] text-white' : 'text-[#52617d]'
+                }`}
+              >
+                {item.label.replace('Announcements', 'Updates')}
+              </button>
+            )}
+          </For>
+        </nav>
       </main>
     </div>
   );
@@ -847,34 +877,37 @@ function StudentDashboard(props: { modules: ModuleItem[]; announcements: Announc
 
 function Dashboard(props: { modules: ModuleItem[]; announcements: Announcement[]; stats: Array<[string, string, string]> }) {
   return (
-    <div class="space-y-6">
-      <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <For each={props.stats}>
-          {([label, value, note]) => (
-            <article class="spark-card rounded-[8px] p-6">
-              <p class="text-sm font-medium text-[#52617d]">{label}</p>
-              <strong class="mt-4 block text-4xl font-semibold tracking-tight">{value}</strong>
-              <p class="mt-3 text-sm text-[#1056d9]">{note}</p>
-            </article>
-          )}
-        </For>
+    <div class="space-y-5 lg:space-y-6">
+      <section class="spark-panel-dark p-5 lg:hidden">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#b8eee9]">Balanced command</p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight">Today needs four decisions.</h2>
+            <p class="mt-3 text-sm leading-6 text-[#d7e6ff]">Circular approval, module review, parent invite, and one security alert are grouped before the record lists.</p>
+          </div>
+          <Badge tone="orange">4 open</Badge>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <MiniMetric label="Next action" value="AI policy" />
+          <MiniMetric label="Risk" value="Access alert" />
+        </div>
       </section>
 
-      <section class="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <article class="spark-card rounded-[8px] p-6">
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <section class="grid gap-6 xl:grid-cols-[1.24fr_0.76fr]">
+        <article class="spark-card rounded-[8px] p-5 sm:p-6">
+          <div class="flex flex-col gap-4 border-b border-[#d9e4f2] pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 class="text-xl font-semibold tracking-tight">Today's operational queue</h2>
-              <p class="mt-1 text-sm text-[#52617d]">Work that needs action across academics, communication, and security.</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Priority queue</p>
+              <h2 class="mt-3 text-2xl font-semibold tracking-tight text-[#071844] text-wrap-balance">Work that needs attention now.</h2>
             </div>
-            <Badge tone="orange">Live preview data</Badge>
+            <Badge tone="orange">4 open</Badge>
           </div>
-          <div class="mt-6 grid gap-3">
-            <For each={['Approve AI policy circular', 'Review Robotics Lab Sprint module', 'Invite Grade 7 parents', 'Resolve cross-school access alert']}>
+          <div class="mt-5 space-y-3">
+            <For each={['Approve AI policy circular', 'Review Robotics Lab Sprint module', 'Reply to parent communication', 'Resolve cross-school access alert']}>
               {(item, index) => (
-                <div class="grid gap-3 rounded-[8px] border border-[#d9e4f2] bg-[#ffffff] p-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
+                <div class="grid gap-3 rounded-[8px] border border-[#d9e4f2] bg-[#ffffff] p-3 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-4">
                   <span class="grid size-9 place-items-center rounded-[8px] bg-[#eaf4ff] text-sm font-semibold">{index() + 1}</span>
-                  <p class="font-semibold">{item}</p>
+                  <p class="font-semibold text-[#071844]">{item}</p>
                   <Badge tone={index() === 3 ? 'red' : index() === 0 ? 'sand' : 'zinc'}>{index() === 3 ? 'High' : 'Open'}</Badge>
                 </div>
               )}
@@ -882,20 +915,110 @@ function Dashboard(props: { modules: ModuleItem[]; announcements: Announcement[]
           </div>
         </article>
 
-        <article class="spark-card rounded-[8px] p-6">
-          <h2 class="text-xl font-semibold tracking-tight">Attendance-ready widget</h2>
-          <p class="mt-2 text-sm leading-6 text-[#52617d]">Prepared for manual, QR, RFID, or biometric providers later.</p>
+        <div class="grid gap-6">
+          <article class="spark-card rounded-[8px] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Today schedule</p>
+                <h2 class="mt-3 text-xl font-semibold tracking-tight text-[#071844]">School timing at a glance</h2>
+              </div>
+              <Badge tone="green">On track</Badge>
+            </div>
+            <div class="mt-5 space-y-3">
+              <For each={studentPlan}>
+                {([time, subject, room]) => (
+                  <div class="grid grid-cols-[72px_1fr] gap-3 rounded-[8px] border border-[#d9e4f2] bg-[#f3f8ff] p-4">
+                    <span class="font-mono text-sm font-semibold text-[#ff8a00]">{time}</span>
+                    <div>
+                      <p class="font-semibold">{subject}</p>
+                      <p class="mt-1 text-sm text-[#52617d]">{room}</p>
+                    </div>
+                  </div>
+                )}
+              </For>
+            </div>
+          </article>
+
+          <article class="spark-card rounded-[8px] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#1056d9]">Quick actions</p>
+                <h2 class="mt-3 text-xl font-semibold tracking-tight text-[#071844]">Shortcuts for the active role</h2>
+              </div>
+              <Badge tone="sand">Fast lane</Badge>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <button class="spark-focus spark-motion spark-btn-secondary">Send update</button>
+              <button class="spark-focus spark-motion spark-btn-secondary">Publish circular</button>
+              <button class="spark-focus spark-motion spark-btn-secondary">Review submissions</button>
+              <button class="spark-focus spark-motion spark-btn-secondary">Open security log</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-2 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <For each={props.stats}>
+          {([label, value, note]) => (
+            <article class="spark-card rounded-[8px] p-4 sm:p-6">
+              <p class="text-xs font-semibold text-[#52617d] sm:text-sm">{label}</p>
+              <strong class="mt-3 block text-2xl font-semibold tracking-tight sm:mt-4 sm:text-4xl">{value}</strong>
+              <p class="mt-2 text-xs font-semibold text-[#1056d9] sm:mt-3 sm:text-sm">{note}</p>
+            </article>
+          )}
+        </For>
+      </section>
+
+      <section class="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+        <article class="spark-card rounded-[8px] p-5 sm:p-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-xl font-semibold tracking-tight">Learning progress</h2>
+              <p class="mt-1 text-sm text-[#52617d]">Student movement, lesson completion, and project pace across the active tenant.</p>
+            </div>
+            <Badge tone="sand">3 tracked strands</Badge>
+          </div>
           <div class="mt-6 space-y-4">
-            <For each={['Grade 8 - B', 'Grade 7 - A', 'Grade 6 - C']}>
-              {(item, index) => (
+            <For each={studentProgress}>
+              {([title, progress, note]) => (
                 <div>
-                  <div class="flex justify-between text-sm">
-                    <span class="font-semibold">{item}</span>
-                    <span class="text-[#52617d]">{[94.8, 91.3, 88.7][index()]}%</span>
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="font-semibold text-[#071844]">{title}</span>
+                    <span class="font-mono text-[#1056d9]">{progress}</span>
                   </div>
                   <div class="mt-2 h-2 rounded-full bg-[#eaf4ff]">
-                    <div class="h-2 rounded-full bg-[#1056d9]" style={{ width: `${[94.8, 91.3, 88.7][index()]}%` }} />
+                    <div class="h-2 rounded-full bg-[#09b8b0]" style={{ width: progress }} />
                   </div>
+                  <p class="mt-2 text-xs text-[#52617d]">{note}</p>
+                </div>
+              )}
+            </For>
+          </div>
+        </article>
+
+        <article class="spark-card rounded-[8px] p-5 sm:p-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-xl font-semibold tracking-tight">Communication requiring action</h2>
+              <p class="mt-1 text-sm text-[#52617d]">Replies, acknowledgements, and follow-ups that should not wait.</p>
+            </div>
+            <Badge tone="orange">Needs response</Badge>
+          </div>
+          <div class="mt-6 space-y-3">
+            <For
+              each={[
+                ['Parent reply pending', 'Grade 7 parents', 'Reply now'],
+                ['Teacher acknowledgement', 'AI policy circular', 'Remind'],
+                ['Showcase follow-up', 'Robotics lab event', 'Open thread']
+              ]}
+            >
+              {([title, audience, action]) => (
+                <div class="grid gap-3 rounded-[8px] border border-[#d9e4f2] bg-[#ffffff] p-3 sm:grid-cols-[1fr_auto] sm:items-center sm:p-4">
+                  <div>
+                    <p class="font-semibold text-[#071844]">{title}</p>
+                    <p class="mt-1 text-sm text-[#52617d]">{audience}</p>
+                  </div>
+                  <button class="spark-focus spark-motion spark-btn-secondary w-full sm:w-auto">{action}</button>
                 </div>
               )}
             </For>
@@ -1363,22 +1486,39 @@ function LmsRoadmap() {
 }
 
 function ContentTable(props: { title: string; rows: string[][] }) {
+  const [showAllMobile, setShowAllMobile] = createSignal(false);
+  const hiddenMobileCount = () => Math.max(props.rows.length - 5, 0);
+
   return (
     <section class="spark-card rounded-[8px] p-5 sm:p-6">
-      <h2 class="text-xl font-semibold tracking-tight">{props.title}</h2>
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-xl font-semibold tracking-tight">{props.title}</h2>
+        <Show when={hiddenMobileCount() > 0}>
+          <span class="rounded-full border border-[#d9e4f2] bg-[#f3f8ff] px-3 py-1 text-xs font-bold text-[#52617d] md:hidden">
+            {hiddenMobileCount()} more
+          </span>
+        </Show>
+      </div>
       <div class="spark-table mt-5">
         <For each={props.rows}>
-          {(row) => (
-            <div class="grid gap-3 border-b border-[#d9e4f2] p-4 last:border-b-0 md:grid-cols-4 md:items-center">
+          {(row, rowIndex) => (
+            <div class={`${rowIndex() > 4 && !showAllMobile() ? 'hidden md:grid' : 'grid'} gap-2 border-b border-[#d9e4f2] p-3 last:border-b-0 md:grid-cols-4 md:items-center md:gap-3 md:p-4`}>
               <For each={row}>
                 {(cell, index) => (
-                  <p class={`${index() === 0 ? 'font-semibold text-[#071844]' : 'text-sm text-[#52617d]'} truncate`}>{cell}</p>
+                  <p class={`${index() === 0 ? 'font-semibold text-[#071844]' : 'text-sm text-[#52617d]'} min-w-0 truncate`}>{cell}</p>
                 )}
               </For>
             </div>
           )}
         </For>
       </div>
+      <Show when={hiddenMobileCount() > 0}>
+        <div class="md:hidden">
+          <button type="button" onClick={() => setShowAllMobile(!showAllMobile())} class="spark-focus spark-motion spark-btn-secondary mt-4 w-full">
+            {showAllMobile() ? 'Collapse list' : `Show ${hiddenMobileCount()} more`}
+          </button>
+        </div>
+      </Show>
     </section>
   );
 }
