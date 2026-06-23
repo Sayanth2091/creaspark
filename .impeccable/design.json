@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-23T13:49:06.1924587+05:30",
+  "title": "Design System: CREASPARK",
+  "extensions": {
+    "colorMeta": {
+      "spark-accent": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#1056d9",
+        "tonalRamp": ["oklch(18% 0.08 265)", "oklch(28% 0.12 265)", "oklch(40% 0.16 265)", "oklch(52% 0.18 265)", "oklch(64% 0.14 265)", "oklch(76% 0.09 265)", "oklch(88% 0.05 265)", "oklch(96% 0.02 265)"]
+      },
+      "spark-accent-strong": {
+        "role": "primary",
+        "displayName": "Deep Action Blue",
+        "canonical": "#0737a8",
+        "tonalRamp": ["oklch(16% 0.08 265)", "oklch(24% 0.12 265)", "oklch(34% 0.15 265)", "oklch(44% 0.17 265)", "oklch(56% 0.14 265)", "oklch(70% 0.09 265)", "oklch(84% 0.05 265)", "oklch(95% 0.02 265)"]
+      },
+      "spark-flame": {
+        "role": "secondary",
+        "displayName": "Spark Flame",
+        "canonical": "#ff8a00",
+        "tonalRamp": ["oklch(20% 0.07 55)", "oklch(32% 0.11 55)", "oklch(45% 0.14 55)", "oklch(58% 0.17 55)", "oklch(70% 0.16 55)", "oklch(82% 0.11 55)", "oklch(91% 0.06 55)", "oklch(97% 0.025 55)"]
+      },
+      "spark-cyan": {
+        "role": "secondary",
+        "displayName": "Lab Cyan",
+        "canonical": "#09b8b0",
+        "tonalRamp": ["oklch(18% 0.05 190)", "oklch(30% 0.08 190)", "oklch(42% 0.1 190)", "oklch(56% 0.11 190)", "oklch(68% 0.09 190)", "oklch(80% 0.06 190)", "oklch(91% 0.035 190)", "oklch(97% 0.015 190)"]
+      },
+      "spark-ink": {
+        "role": "neutral",
+        "displayName": "Trust Ink",
+        "canonical": "#071844",
+        "tonalRamp": ["oklch(12% 0.045 260)", "oklch(20% 0.055 260)", "oklch(30% 0.055 260)", "oklch(43% 0.04 260)", "oklch(58% 0.03 260)", "oklch(74% 0.02 260)", "oklch(88% 0.012 260)", "oklch(97% 0.006 260)"]
+      },
+      "spark-muted": {
+        "role": "neutral",
+        "displayName": "Operational Muted",
+        "canonical": "#52617d",
+        "tonalRamp": ["oklch(18% 0.025 260)", "oklch(30% 0.03 260)", "oklch(42% 0.032 260)", "oklch(54% 0.03 260)", "oklch(66% 0.026 260)", "oklch(78% 0.02 260)", "oklch(90% 0.012 260)", "oklch(97% 0.006 260)"]
+      },
+      "spark-line": {
+        "role": "neutral",
+        "displayName": "School Line",
+        "canonical": "#d9e4f2",
+        "tonalRamp": ["oklch(18% 0.02 260)", "oklch(32% 0.025 260)", "oklch(46% 0.025 260)", "oklch(60% 0.022 260)", "oklch(74% 0.018 260)", "oklch(86% 0.014 260)", "oklch(92% 0.01 260)", "oklch(97% 0.006 260)"]
+      },
+      "spark-soft": {
+        "role": "neutral",
+        "displayName": "Portal Soft Blue",
+        "canonical": "#f3f8ff",
+        "tonalRamp": ["oklch(18% 0.02 260)", "oklch(34% 0.025 260)", "oklch(50% 0.024 260)", "oklch(66% 0.02 260)", "oklch(80% 0.016 260)", "oklch(90% 0.012 260)", "oklch(96% 0.008 260)", "oklch(99% 0.004 260)"]
+      },
+      "spark-panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(16% 0 0)", "oklch(30% 0 0)", "oklch(44% 0 0)", "oklch(58% 0 0)", "oklch(72% 0 0)", "oklch(86% 0 0)", "oklch(94% 0 0)", "oklch(100% 0 0)"]
+      },
+      "spark-success": {
+        "role": "tertiary",
+        "displayName": "Success Green",
+        "canonical": "#07856f",
+        "tonalRamp": ["oklch(16% 0.04 175)", "oklch(28% 0.06 175)", "oklch(40% 0.08 175)", "oklch(52% 0.09 175)", "oklch(64% 0.07 175)", "oklch(78% 0.045 175)", "oklch(90% 0.025 175)", "oklch(97% 0.012 175)"]
+      },
+      "spark-danger": {
+        "role": "tertiary",
+        "displayName": "Danger Red",
+        "canonical": "#b4234a",
+        "tonalRamp": ["oklch(16% 0.06 20)", "oklch(28% 0.09 20)", "oklch(40% 0.12 20)", "oklch(52% 0.14 20)", "oklch(64% 0.1 20)", "oklch(78% 0.06 20)", "oklch(90% 0.03 20)", "oklch(97% 0.015 20)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Public hero and rare portal feature panels only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, login framing, and workspace introductions."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cards, panels, table modules, and form blocks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory copy, helper text, descriptions, and status explanations."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kickers, field labels, metadata, role labels, and compact UI descriptors."
+      }
+    },
+    "shadows": [
+      {
+        "name": "logo-lift",
+        "value": "0 14px 34px -24px rgba(16, 86, 217, 0.9)",
+        "purpose": "Small brand mark lift against white."
+      },
+      {
+        "name": "panel-ambient",
+        "value": "0 24px 74px -56px rgba(7, 24, 68, 0.68)",
+        "purpose": "Large cards and panels only."
+      },
+      {
+        "name": "dark-panel-ambient",
+        "value": "0 22px 70px -52px rgba(7, 24, 68, 0.82)",
+        "purpose": "Dark gradient feature panels."
+      },
+      {
+        "name": "nav-float",
+        "value": "0 18px 55px -42px rgba(7, 24, 68, 0.55)",
+        "purpose": "Sticky public nav."
+      },
+      {
+        "name": "primary-action-glow",
+        "value": "0 18px 42px -28px rgba(16, 86, 217, 0.9)",
+        "purpose": "Primary buttons only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-expo",
+        "value": "280ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default transform, color, background, and border transitions."
+      },
+      {
+        "name": "field-transition",
+        "value": "240ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Input hover and focus transitions."
+      },
+      {
+        "name": "reveal",
+        "value": "560ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Subtle content entrance, never required for visibility."
+      },
+      {
+        "name": "breathe",
+        "value": "2.8s cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Small readiness dot only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action button for sign in, save, create, and continue actions.",
+      "html": "<button class=\"ds-btn-primary\">Continue securely</button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid rgba(16, 86, 217, 0.2); border-radius: 999px; background: linear-gradient(135deg, var(--spark-accent, #1056d9), #0477d9); color: #ffffff; padding: 0.75rem 1.15rem; font: 720 0.9rem/1.2 Geist, Satoshi, Outfit, ui-sans-serif, system-ui, sans-serif; box-shadow: 0 18px 42px -28px rgba(16, 86, 217, 0.9); transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), background-color 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: linear-gradient(135deg, var(--spark-accent-strong, #0737a8), #035eb0); } .ds-btn-primary:focus-visible { outline: 3px solid rgba(16, 86, 217, 0.28); outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px) scale(0.99); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting action for navigation, alternate choices, and low-risk actions.",
+      "html": "<button class=\"ds-btn-secondary\">View student panel</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid var(--spark-line, #d9e4f2); border-radius: 999px; background: rgba(255, 255, 255, 0.78); color: var(--spark-ink, #071844); padding: 0.75rem 1.15rem; font: 720 0.9rem/1.2 Geist, Satoshi, Outfit, ui-sans-serif, system-ui, sans-serif; transition: border-color 280ms cubic-bezier(0.16, 1, 0.3, 1), background-color 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { border-color: rgba(16, 86, 217, 0.34); background: #ffffff; } .ds-btn-secondary:focus-visible { outline: 3px solid rgba(16, 86, 217, 0.28); outline-offset: 3px; } .ds-btn-secondary:active { transform: translateY(1px) scale(0.99); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Default field for login, invite, module, and announcement forms.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email address</span><input class=\"ds-input\" placeholder=\"name@school.example\" /></label>",
+      "css": ".ds-field { display: block; color: var(--spark-ink, #071844); font-family: Geist, Satoshi, Outfit, ui-sans-serif, system-ui, sans-serif; } .ds-field-label { display: block; font-size: 0.875rem; font-weight: 700; } .ds-input { width: 100%; box-sizing: border-box; border: 1px solid var(--spark-line, #d9e4f2); border-radius: 8px; background: rgba(255, 255, 255, 0.94); color: var(--spark-ink, #071844); margin-top: 0.5rem; padding: 0.8rem 0.95rem; font: inherit; font-size: 0.92rem; outline: none; transition: border-color 240ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-input:hover, .ds-input:focus { border-color: rgba(16, 86, 217, 0.45); background: #ffffff; } .ds-input:focus-visible { outline: 3px solid rgba(16, 86, 217, 0.28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Panel Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Default portal container for forms, modules, metrics, and table sections.",
+      "html": "<article class=\"ds-card\"><h3>Module workspace</h3><p>Lesson count, attachments, review status, and target audience.</p></article>",
+      "css": ".ds-card { border: 1px solid rgba(217, 228, 242, 0.9); border-radius: 8px; background: rgba(255, 255, 255, 0.9); color: var(--spark-ink, #071844); padding: 1.5rem; box-shadow: 0 24px 74px -56px rgba(7, 24, 68, 0.68); font-family: Geist, Satoshi, Outfit, ui-sans-serif, system-ui, sans-serif; } .ds-card h3 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; } .ds-card p { margin: 0.5rem 0 0; color: var(--spark-muted, #52617d); font-size: 0.875rem; line-height: 1.6; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-info",
+      "description": "Compact status indicator for roles, publication states, and progress labels.",
+      "html": "<span class=\"ds-chip ds-chip-success\">Published</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--spark-line, #d9e4f2); padding: 0.25rem 0.75rem; font: 700 0.75rem/1.2 Geist, Satoshi, Outfit, ui-sans-serif, system-ui, sans-serif; } .ds-chip-success { border-color: #b8eee9; background: var(--spark-success-soft, #e8fbf9); color: var(--spark-success, #07856f); } .ds-chip-info { border-color: #c8ddfa; background: var(--spark-info-soft, #eaf4ff); color: var(--spark-accent, #1056d9); } .ds-chip-warning { border-color: #ffd598; background: var(--spark-warning-soft, #fff3df); color: #a85300; } .ds-chip-danger { border-color: #f3b7cb; background: var(--spark-danger-soft, #fff0f5); color: var(--spark-danger, #b4234a); }"
+    },
+    {
+      "name": "Public Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Sticky public shell with compact links and a primary sign-in action.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">CREASPARK<span>Igniting ideas</span></a><a class=\"ds-nav-link\" href=\"#\">Programs</a><a class=\"ds-nav-link\" href=\"#\">Security</a><button class=\"ds-nav-action\">Sign in</button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 1px solid rgba(217, 228, 242, 0.8); border-radius: 8px; background: rgba(255, 255, 255, 0.88); padding: 0.75rem; box-shadow: 0 18px 55px -42px rgba(7, 24, 68, 0.55); color: var(--spark-ink, #071844); font-family: Geist, Satoshi, Outfit, ui-sans-serif, system-ui, sans-serif; } .ds-brand { display: grid; color: inherit; text-decoration: none; font-size: 0.875rem; font-weight: 700; line-height: 1.1; } .ds-brand span { color: var(--spark-muted, #52617d); font-size: 0.75rem; font-weight: 500; } .ds-nav-link { border-radius: 8px; color: var(--spark-muted, #52617d); padding: 0.5rem 1rem; text-decoration: none; font-size: 0.875rem; font-weight: 700; } .ds-nav-link:hover { background: var(--spark-info-soft, #eaf4ff); color: var(--spark-ink, #071844); } .ds-nav-link:focus-visible, .ds-nav-action:focus-visible { outline: 3px solid rgba(16, 86, 217, 0.28); outline-offset: 3px; } .ds-nav-action { border: 1px solid rgba(16, 86, 217, 0.2); border-radius: 999px; background: var(--spark-accent, #1056d9); color: white; padding: 0.75rem 1.15rem; font-weight: 720; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear Learning Console",
+    "overview": "CREASPARK should feel like a private school operations console with visible learning energy. The surface is light, open, and task-first: school teams see tenant scope, role boundaries, learning modules, projects, circulars, fees, and security states without wading through irrelevant controls.\n\nThe system is clear, energising, and trustworthy. Clarity comes from restrained panels, direct labels, consistent 8px structure, and predictable navigation. Energy comes from orange and cyan accents used as momentum signals, not as decoration. Trust comes from legible hierarchy, visible focus rings, strong contrast, and status patterns that never depend on color alone.\n\nIt explicitly rejects the generic school ERP look, Google Classroom flatness, and playful cartoon styling. This is a professional tool for administrators, teachers, students, and school teams handling sensitive student information.",
+    "keyCharacteristics": [
+      "Light product shell with blue primary actions and school-safe white panels.",
+      "Orange-forward energy appears in labels, time cues, and learning moments, not in every control.",
+      "Cyan and green signal progress, readiness, and success.",
+      "Rounded structure stays disciplined at 8px for cards and inputs; pills are reserved for buttons and chips.",
+      "Motion is fast, stateful, and reduced-motion-safe."
+    ],
+    "rules": [
+      {
+        "name": "The Action Rarity Rule",
+        "body": "Blue is for actions, active states, and role navigation. Do not wash entire dashboards in blue just because the product is school software.",
+        "section": "colors"
+      },
+      {
+        "name": "The Orange Momentum Rule",
+        "body": "Orange carries STEM energy and time-sensitive learning cues. It must never become an error color, inactive label color, or decorative stripe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cool Surface Rule",
+        "body": "Backgrounds stay white to cool-blue, never cream, beige, parchment, or generic classroom paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Product Sans Rule",
+        "body": "Do not introduce display fonts into portal labels, buttons, forms, data tables, or navigation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight But Legible Rule",
+        "body": "Headings can track tight, but never below -0.04em. Labels may use uppercase tracking only when the label is short and scannable.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-First Rule",
+        "body": "Default surfaces use a 1px `spark-line` border and white or soft-blue fill. Shadow is for hierarchy, not decoration.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Heavy Hover Rule",
+        "body": "Product screens must not jump or glow dramatically on hover. State transitions stay between 150ms and 280ms.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Action Blue for the one primary action, active navigation, and selected state on each surface.",
+      "Do keep school operations dense but readable with 8px containers, clear table rows, and direct labels.",
+      "Do pair every status color with a written label such as Published, Draft, MFA required, Under review, or Enabled.",
+      "Do use orange for learning momentum, schedule cues, and STEM program emphasis.",
+      "Do keep focus rings visible on buttons, links, inputs, selects, and textareas.",
+      "Do keep student and parent surfaces calmer and more task-directed than admin surfaces."
+    ],
+    "donts": [
+      "Don't drift into the generic school ERP look: blue-gray tables, dense sidebars packed with 40 links, and legacy back office chrome.",
+      "Don't copy Google Classroom flatness when it becomes too utilitarian or emotionally blank.",
+      "Don't use playful cartoon styling, novelty illustrations, or toy-like affordances.",
+      "Don't add cream, beige, parchment, or classroom-paper backgrounds.",
+      "Don't use colored side-stripe borders as card accents. Use full borders, chips, or leading labels instead.",
+      "Don't use gradient text, decorative glassmorphism, or diagonal repeating stripe backgrounds.",
+      "Don't over-round cards, sections, or inputs beyond the established 8px system.",
+      "Don't make orange a destructive state or a default inactive label color."
+    ]
+  }
+}
